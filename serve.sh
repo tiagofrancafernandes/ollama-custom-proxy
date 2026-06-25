@@ -11,6 +11,7 @@ fi
 
 HOST_TO_PROXY="${HOST_TO_PROXY:-$1}"
 
+OLLAMA_PROXY_PORT="${OLLAMA_PROXY_PORT:-3000}"
 OLLAMA_HOST="${OLLAMA_HOST:-http://localhost:11434}"
 OLLAMA_HOST_FROM_FILE=
 
@@ -36,5 +37,17 @@ fi
 echo "HOST_TO_PROXY=${HOST_TO_PROXY}"
 echo "OLLAMA_HOST=${OLLAMA_HOST}"
 echo "OLLAMA_HOST_FROM_FILE=${OLLAMA_HOST_FROM_FILE}"
+
+current_process=$(netstat -tulpn|grep -i $OLLAMA_PROXY_PORT|grep LISTEN|grep '\/node'| awk '{print $7}');
+
+if [[ ! -z "$current_process" ]]; then
+    echo current_process $current_process
+
+    current_process="${current_process/\/node/}"
+
+    echo current_process repl $current_process
+
+    kill -9 $current_process
+fi
 
 node "${OLLAMA_PROXY_SCRIPT_FILE_PATH}"

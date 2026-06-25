@@ -4,9 +4,10 @@ import http from 'node:http';
 import https from 'node:https';
 import { URL } from 'node:url';
 
+
 const OLLAMA_HOST = process.env.OLLAMA_HOST || 'http://localhost:11434';
 const USE_HTTPS = process.env.USE_HTTPS === 'true';
-const PORT = Number.parseInt(process.env.PORT || '3000', 10);
+const PORT = Number.parseInt(process.env.OLLAMA_PROXY_PORT || '3000', 10) || 3000;
 const REQUEST_TIMEOUT_MS = 30000;
 const CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',
