@@ -63,6 +63,7 @@ const server = http.createServer((req, res) => {
         const requestPath = req.url || '/';
         const requestMethod = req.method || 'GET';
         const ollamaUrl = new URL(requestPath, OLLAMA_HOST);
+        ollamaUrl.protocol = 'http:'; // Força não ser https (depois preciso mudar isso para aceitar http e https)
         const client = USE_HTTPS ? https : http;
         const proxyHeaders = buildProxyHeaders(req.headers, ollamaUrl.host);
 

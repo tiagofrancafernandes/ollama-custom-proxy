@@ -175,6 +175,18 @@ curl http://localhost:3000/api/generate \
     }'
 ```
 
+## Tips
+
+```sh
+./serve.sh 'https://my-ollama-host.com'
+```
+
+Or
+
+```sh
+echo 'https://my-ollama-host.com' | tee ./ollama_host.txt && ./serve.sh
+```
+
 ## Troubleshooting
 
 ### `403 Forbidden`

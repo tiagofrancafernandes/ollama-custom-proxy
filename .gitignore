@@ -14,3 +14,10 @@
 _ide_helper*
 *.localonly.*
 
+.env
+!.env.*example
+
+host-to-proxy*
+.host-to-proxy*
+ollama_host*
+.ollama_host*
