@@ -187,6 +187,11 @@ Or
 echo 'https://my-ollama-host.com' | tee ./ollama_host.txt && ./serve.sh
 ```
 
+* Using `nohup` (daemon/background)
+```sh
+nohup /mnt/ext4_arquivos/projects/tiago/laboratory-projects/ollama-custom-proxy/serve.sh >/dev/null 2>&1 &
+```
+
 ## Troubleshooting
 
 ### `403 Forbidden`
